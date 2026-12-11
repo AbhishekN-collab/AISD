@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Hub - Company Registration</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="company-register">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark">TH</span>
+        <span>Talent Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="/index.html" class="nav-link">Sign In</a>
+        <a href="/register.html" class="nav-link">Student Register</a>
+        <a href="/company-register.html" class="nav-link active">Company Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-wrapper">
+    <section class="card auth-card auth-card-wide">
+      <div class="card-header">
+        <h1>Company Registration</h1>
+        <p class="subtitle">Register your organization on Talent Hub. Accounts are reviewed by the placement cell before activation.</p>
+      </div>
+
+      <div id="alert-box" class="alert hidden" role="alert"></div>
+
+      <form id="company-register-form" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="company_name">Company Name</label>
+          <input type="text" id="company_name" name="company_name" placeholder="Acme Corp" required />
+        </div>
+
+        <div class="form-group">
+          <label for="name">Contact Person</label>
+          <input type="text" id="name" name="name" placeholder="Rohan Mehta" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input type="email" id="email" name="email" placeholder="hiring@company.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Minimum 8 characters" minlength="8" required autocomplete="new-password" />
+        </div>
+
+        <div class="form-group">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" placeholder="https://company.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="9800000001" required />
+        </div>
+
+        <div class="form-group form-actions-full">
+          <button type="submit" class="btn btn-primary btn-full">Submit Registration</button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already approved? <a href="/index.html">Sign in here</a> &bull; Looking for a student account? <a href="/register.html">Student Register</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

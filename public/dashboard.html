@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Hub - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="dashboard">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/dashboard.html" class="brand">
+        <span class="brand-mark">TH</span>
+        <span>Talent Hub</span>
+      </a>
+      <div id="role-nav" class="nav-links"></div>
+      <div class="nav-user">
+        <div class="user-info">
+          <span id="user-name" class="user-name">Loading...</span>
+          <span id="user-role" class="role-badge">...</span>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1 id="dashboard-heading">Placement Dashboard</h1>
+      <p id="dashboard-subtitle" class="subtitle">Manage your campus placement activities in one place.</p>
+    </header>
+
+    <div id="alert-box" class="alert hidden" role="alert"></div>
+
+    <!-- Student Dashboard -->
+    <section id="student-section" class="role-workspace hidden">
+      <div class="dashboard-grid">
+        <article id="student-profile-card" class="card">
+          <div class="card-top">
+            <h2>My Profile</h2>
+            <span class="pill">Student</span>
+          </div>
+          <div id="profile-details" class="profile-grid">
+            <p class="muted">Loading profile...</p>
+          </div>
+        </article>
+
+        <article id="student-eligibility-card" class="card">
+          <div class="card-top">
+            <h2>Eligibility Check</h2>
+            <span class="pill">Criteria</span>
+          </div>
+          <p class="card-desc">Select a job opening to review each eligibility requirement.</p>
+          <div class="inline-form">
+            <select id="eligibility-job-select" aria-label="Select a job">
+              <option value="">Select a job...</option>
+            </select>
+            <button id="check-eligibility-btn" class="btn btn-primary" type="button">Check Eligibility</button>
+          </div>
+          <div id="eligibility-result" class="eligibility-box hidden"></div>
+        </article>
+      </div>
+
+      <article id="student-jobs-card" class="card section-block">
+        <div class="card-top">
+          <h2>Available Jobs</h2>
+          <span id="student-jobs-count" class="pill">0 Jobs</span>
+        </div>
+        <div id="student-jobs-list" class="jobs-grid">
+          <p class="muted">Loading jobs...</p>
+        </div>
+      </article>
+
+      <article id="student-applications-card" class="card section-block">
+        <div class="card-top">
+          <h2>My Applications</h2>
+          <span id="student-applications-count" class="pill">0 Applications</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+              </tr>
+            </thead>
+            <tbody id="student-applications-body">
+              <tr>
+                <td colspan="4" class="muted">Loading applications...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="student-offers-card" class="card section-block">
+        <div class="card-top">
+          <h2>My Offer Letters</h2>
+          <span id="offers-count" class="pill">0 Offers</span>
+        </div>
+        <div id="offers-list" class="offers-list">
+          <p class="muted">Loading offer letters...</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Company Dashboard -->
+    <section id="company-section" class="role-workspace hidden">
+      <div class="dashboard-grid">
+        <article id="company-post-job-card" class="card">
+          <div class="card-top">
+            <h2>Post a New Job</h2>
+            <span class="pill">Company</span>
+          </div>
+          <form id="create-job-form" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="job-title">Job Title</label>
+              <input type="text" id="job-title" name="title" placeholder="Software Engineer" required />
+            </div>
+            <div class="form-group">
+              <label for="job-description">Job Description</label>
+              <textarea id="job-description" name="description" rows="3" placeholder="Role responsibilities and expectations" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="job-min-cgpa">Minimum CGPA</label>
+                <input type="number" id="job-min-cgpa" name="min_cgpa" step="0.1" min="0" max="10" placeholder="7.5" required />
+              </div>
+              <div class="form-group">
+                <label for="job-max-backlogs">Max Backlogs</label>
+                <input type="number" id="job-max-backlogs" name="max_backlogs" step="1" min="0" value="0" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="job-allowed-branch">Allowed Branch</label>
+                <input type="text" id="job-allowed-branch" name="allowed_branch" placeholder="CSE, ECE or ALL" required />
+              </div>
+              <div class="form-group">
+                <label for="job-last-date">Last Date</label>
+                <input type="date" id="job-last-date" name="last_date" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Job</button>
+          </form>
+        </article>
+
+        <article id="company-student-search-card" class="card">
+          <div class="card-top">
+            <h2>Student Search</h2>
+            <span class="pill">Directory</span>
+          </div>
+          <p class="card-desc">Search registered students by branch.</p>
+          <form id="company-student-search-form" class="inline-form">
+            <input type="text" id="company-branch-input" name="branch" placeholder="Enter branch (e.g. CSE, ECE)" aria-label="Search students by branch" />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button id="company-clear-search-btn" type="button" class="btn btn-outline">All</button>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Branch</th>
+                  <th>CGPA</th>
+                  <th>Backlogs</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody id="company-students-body">
+                <tr>
+                  <td colspan="5" class="muted">Loading students...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article id="company-jobs-card" class="card section-block">
+        <div class="card-top">
+          <h2>My Job Postings</h2>
+          <span id="company-jobs-count" class="pill">0 Jobs</span>
+        </div>
+        <div id="company-jobs-list" class="jobs-grid">
+          <p class="muted">Loading your job postings...</p>
+        </div>
+      </article>
+
+      <article id="company-applicants-card" class="card section-block">
+        <div class="card-top">
+          <h2 id="applicants-heading">Job Applicants</h2>
+          <span id="applicants-count" class="pill">Select a job</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="company-applicants-body">
+              <tr>
+                <td colspan="5" class="muted">Select "View Applicants" on a job posting above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Placement Cell Dashboard -->
+    <section id="placement-section" class="role-workspace hidden">
+      <div id="placement-summary-card" class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Students</span>
+          <strong id="stat-students" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Approved Companies</span>
+          <strong id="stat-approved-companies" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending Companies</span>
+          <strong id="stat-pending-companies" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Jobs</span>
+          <strong id="stat-jobs" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Applications</span>
+          <strong id="stat-applications" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Selected Students</span>
+          <strong id="stat-selected-students" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <article id="placement-companies-card" class="card section-block">
+        <div class="card-top">
+          <h2>Company Approvals & Directory</h2>
+          <span id="placement-companies-count" class="pill">0 Companies</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Website</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="placement-companies-body">
+              <tr>
+                <td colspan="6" class="muted">Loading companies...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="placement-students-card" class="card section-block">
+        <div class="card-top">
+          <h2>All Students</h2>
+          <span id="placement-students-count" class="pill">0 Students</span>
+        </div>
+        <form id="placement-student-search-form" class="inline-form">
+          <input type="text" id="placement-branch-input" name="branch" placeholder="Search by branch (e.g. CSE, ECE)" aria-label="Search students by branch" />
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button id="placement-clear-search-btn" type="button" class="btn btn-outline">All</button>
+        </form>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Backlogs</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody id="placement-students-body">
+              <tr>
+                <td colspan="6" class="muted">Loading students...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="placement-jobs-card" class="card section-block">
+        <div class="card-top">
+          <h2>All Jobs</h2>
+          <span id="placement-jobs-count" class="pill">0 Jobs</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Min CGPA</th>
+                <th>Branch</th>
+                <th>Max Backlogs</th>
+                <th>Last Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="placement-jobs-body">
+              <tr>
+                <td colspan="8" class="muted">Loading jobs...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="placement-applications-card" class="card section-block">
+        <div class="card-top">
+          <h2>All Applications</h2>
+          <span id="placement-applications-count" class="pill">0 Applications</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="placement-applications-body">
+              <tr>
+                <td colspan="7" class="muted">Loading applications...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="placement-offers-card" class="card section-block">
+        <div class="card-top">
+          <h2>All Offer Letters</h2>
+          <span id="placement-offers-count" class="pill">0 Offers</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Branch</th>
+                <th>Job</th>
+                <th>Company</th>
+                <th>File</th>
+                <th>Issued Date</th>
+              </tr>
+            </thead>
+            <tbody id="placement-offers-body">
+              <tr>
+                <td colspan="6" class="muted">Loading offer letters...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="placement-deletion-log-card" class="card section-block">
+        <div class="card-top">
+          <h2>Deletion History</h2>
+          <span id="placement-deletion-count" class="pill">0 Records</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company Name</th>
+                <th>Deleted By</th>
+                <th>Deleted At</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="placement-deletion-log-body">
+              <tr>
+                <td colspan="4" class="muted">Loading deletion history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Delete Company Confirmation Modal -->
+    <div id="delete-company-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="card modal-card">
+        <div class="card-top">
+          <h2 id="delete-modal-title">Confirm Company Deletion</h2>
+        </div>
+        <p class="card-desc">
+          Deleting <strong id="delete-modal-company-name"></strong> will permanently remove:
+        </p>
+        <ul class="modal-warning-list">
+          <li>The company login account</li>
+          <li>The company profile record</li>
+          <li>All job postings created by this company</li>
+          <li>All applications submitted to those jobs</li>
+        </ul>
+        <p class="card-desc">Student offer letters and uploaded offer files will be kept.</p>
+        <div class="form-stack">
+          <div class="form-group">
+            <label for="delete-reason-input">Reason (optional)</label>
+            <input type="text" id="delete-reason-input" placeholder="e.g. Placement cycle completed" />
+          </div>
+          <div class="form-group">
+            <label for="delete-confirm-name-input">Type <strong id="delete-confirm-prompt"></strong> to confirm</label>
+            <input type="text" id="delete-confirm-name-input" placeholder="Enter exact company name" autocomplete="off" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-delete-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button id="confirm-delete-btn" type="button" class="btn btn-danger" disabled>Confirm Delete</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
