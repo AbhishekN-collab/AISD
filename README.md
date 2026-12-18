@@ -1,71 +1,48 @@
-# Talent Hub
+# Cybersecurity_Incident_Tracking_System_Final
 
-Talent Hub is a campus placement portal built with Node.js, Express, SQLite, and vanilla HTML, CSS, and JavaScript.
+## Run in VS Code (Windows)
+1. Extract the ZIP file.
+2. In VS Code, choose **File → Open Folder** and select `Cybersecurity_Incident_Tracking_System_Final`.
+3. Open **Terminal → New Terminal**.
+4. Run these commands one at a time:
 
-## Prerequisites
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+```
 
-- Node.js 18 or higher
-- npm
+If PowerShell refuses virtual-environment activation, run:
+```powershell
+venv\Scripts\python.exe -m pip install -r requirements.txt
+venv\Scripts\python.exe app.py
+```
 
-## Setup
+5. Open http://127.0.0.1:5000
 
-1. Install dependencies:
+## Demo logins
+- Admin: `admin` / `admin123`
+- Analyst: `analyst1` / `analyst123`
+- Analyst 2: `analyst2` / `analyst123`
+- Reporter: `reporter` / `reporter123`
 
-   ```bash
-   npm install
-   ```
+## Included in one website
+- Dashboard
+- Admin geofencing map
+- Admin device and login activity logs
+- Incident reporting, assignment and status updates
+- Admin audit trail
 
-2. Initialize the placement cell account (only creates it if it does not already exist; never removes existing records):
+## Tracking notes
+- IP is the address seen by Flask. When you run on your own PC, it will normally be `127.0.0.1` (localhost), not your public IP.
+- Device and browser names are best-effort estimates from the browser User-Agent, not unique hardware identifiers.
+- GPS is recorded only after the signed-in user allows browser location permission. Laptop location can be approximate.
+- A login first appears as `Location pending`. After GPS permission, the dashboard sends coordinates and the geofence status is updated.
+- If a reporter is outside the saved boundary, the demo creates a High severity incident.
+- The starting map centre near KLE Tech / Vidyanagar is approximate. Confirm the centre on the map before saving.
+- Map tiles use Leaflet and OpenStreetMap and need internet access.
+- This demo does not perform IP-to-city lookup. It does not claim a precise city from an IP address.
 
-   ```bash
-   npm run seed
-   ```
-
-   You can configure the initial account with the `PLACEMENT_EMAIL` and `PLACEMENT_PASSWORD` environment variables (defaults: `placement@talenthub.test` / `Placement@123`).
-
-3. Start the server:
-
-   ```bash
-   npm start
-   ```
-
-4. Open `http://localhost:3000` in your browser. Students can create accounts on `/register.html`, and companies can submit registrations on `/company-register.html`.
-
-## Roles
-
-- **student**: Register via `/register.html`, view profile, check job eligibility, apply to eligible jobs, track application status, and download offer letters.
-- **company**: Register via `/company-register.html` (requires placement cell approval), post jobs, view and update applicant statuses, issue offer letters to selected candidates, and search students by branch.
-- **placement_cell**: Initialized by `npm run seed`. Review and approve/reject pending companies, monitor placement counts, search students, view all applications and offers, deactivate companies or jobs, delete eligible closed-out companies, and review deletion history.
-
-## Initial Account
-
-| Role | Email | Password | Env Variables |
-| :--- | :--- | :--- | :--- |
-| Placement Cell | `placement@talenthub.test` | `Placement@123` | `PLACEMENT_EMAIL`, `PLACEMENT_PASSWORD` |
-
-## API Reference
-
-| Method | Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Public | Register a new student account and profile |
-| `POST` | `/api/auth/register-company` | Public | Register a new company account (starts as pending) |
-| `POST` | `/api/auth/login` | Public | Sign in with email and password to obtain a JWT token |
-| `GET` | `/api/auth/me` | Authenticated | Return the current user's account details |
-| `GET` | `/api/jobs` | Authenticated | List jobs scoped to the user's role (auto-closes jobs past their last date) |
-| `POST` | `/api/jobs` | Company | Create a new job posting |
-| `PATCH` | `/api/jobs/:id/status` | Placement Cell | Activate or deactivate a job posting |
-| `GET` | `/api/students/profile` | Student | Retrieve the logged-in student's profile |
-| `GET` | `/api/jobs/:id/eligibility` | Student | Check eligibility rules and outcome for a job |
-| `POST` | `/api/jobs/:id/apply` | Student | Apply to an eligible open job once |
-| `GET` | `/api/applications` | Authenticated | List applications for the student, company, or placement cell |
-| `GET` | `/api/jobs/:id/applications` | Company | List applicants for a company's job posting |
-| `PATCH` | `/api/applications/:id/status` | Company | Update applicant status to Shortlisted, Selected, or Rejected |
-| `POST` | `/api/applications/:id/offer` | Company | Generate and issue an offer letter for a Selected student |
-| `GET` | `/api/students?branch=` | Company, Placement Cell | Search student profiles by branch |
-| `GET` | `/api/companies` | Placement Cell | List registered companies and deletion readiness |
-| `PATCH` | `/api/companies/:id/status` | Placement Cell | Approve, reject, or deactivate a company |
-| `DELETE` | `/api/companies/:id` | Placement Cell | Delete a company, its jobs, and its applications while preserving student offers |
-| `GET` | `/api/deletion-log` | Placement Cell | View company deletion history |
-| `GET` | `/api/placement/summary` | Placement Cell | Retrieve placement dashboard summary counts |
-| `GET` | `/api/offers` | Student, Placement Cell | List offer letters |
-| `GET` | `/api/offers/:id/download` | Student, Placement Cell | Download an offer letter text file |
+## Demo-only security warning
+This is an educational local demo, not production-ready. Do not expose it to the public internet. Before real deployment, add HTTPS, CSRF protection, rate limiting, secure secret management, stronger account management and appropriate consent/privacy controls. Change demo passwords and `SECRET_KEY`.
